@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philmography Delivery Studio</title><meta name="description" content="Finish a Philmography shoot properly: export presets, clean filenames, a delivery checklist and a ready-to-send client message. Everything stays in your browser.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><p class="eyebrow">PHILMOGRAPHY · WEEK 7 BUILD</p><h1>Delivery Studio</h1>
+<p class="sub">The shoot is culled and captioned — now hand it over like a pro. Set the client details once and get <strong>export presets, tidy filenames, a delivery checklist, and a ready-to-send message</strong>. Nothing leaves your browser.</p>
+<nav>
+<a href="https://claireaicodes.github.io/philmography-shoot-tracker/">Shoot tracker &amp; booking</a>
+<a href="https://claireaicodes.github.io/philmography-golden-hour-planner/">Golden hour</a>
+<a href="https://claireaicodes.github.io/philmography-route-planner/">Route planner</a>
+<a href="https://claireaicodes.github.io/philmography-shoot-planner/">Shoot planner</a>
+<a href="https://claireaicodes.github.io/philmography-caption-studio/">Caption studio</a>
+<a href="https://claireaicodes.github.io/philmography-cull-studio/">Cull studio</a>
+</nav></header>
+<main>
+<section class="card"><h2>1 · The shoot</h2>
+<div class="grid2">
+<label>Client / subject name<input id="client" value="Aisha" autocomplete="off"></label>
+<label>Shoot type<select id="type"><option>Portrait session</option><option>Photo walk</option><option>Collab shoot</option><option>Event coverage</option><option>Street series</option></select></label>
+<label>Location<input id="location" value="Haji Lane, Kampong Glam" autocomplete="off"></label>
+<label>Shoot date<input id="shootDate" type="date"></label>
+<label>Delivery deadline<input id="deadline" type="date"></label>
+<label>Number of final selects<input id="count" type="number" min="1" max="999" value="20"></label>
+<label class="wide">Gallery / download link<input id="gallery" placeholder="https://… (Drive, Pixieset, WeTransfer…)" autocomplete="off"></label>
+<label>Gallery expires (optional)<input id="expiry" type="date"></label>
+</div>
+<p id="turnaround" class="callout" aria-live="polite"></p>
+<div class="row"><button id="save" class="primary">Save this delivery</button><button id="demo">Load demo</button><span id="saveMsg" class="hint" aria-live="polite"></span></div>
+<div id="saved"></div>
+</section>
+
+<section class="card"><h2>2 · Export presets</h2>
+<p class="hint">Pick where these frames are going. Dimensions, colour space, sharpening and a rough size estimate update instantly — copy the recipe straight into Lightroom / Capture One.</p>
+<div id="presets" class="chips" role="group" aria-label="Export preset"></div>
+<div id="presetDetail" class="preset"></div>
+<div class="row"><button id="copyPreset" class="primary">Copy export recipe</button><span id="presetMsg" class="hint" aria-live="polite"></span></div>
+</section>
+
+<section class="card"><h2>3 · Filenames &amp; manifest</h2>
+<p class="hint">Clean, sortable names clients can actually quote back to you (“I love 007!”). Preview shows the first names; the manifest lists every select.</p>
+<div class="grid2">
+<label>Pattern<select id="pattern">
+<option value="date-client-location">20261226_Aisha_HajiLane_001.jpg</option>
+<option value="client-location">Aisha_HajiLane_001.jpg</option>
+<option value="philmography-client">Philmography_Aisha_001.jpg</option>
+<option value="location-date">HajiLane_20261226_001.jpg</option>
+</select></label>
+<label>Extension<select id="ext"><option>.jpg</option><option>.png</option><option>.webp</option><option>.tif</option></select></label>
+</div>
+<pre id="namesPreview" aria-live="polite"></pre>
+<div class="row"><button id="copyNames" class="primary">Copy all filenames</button><button id="downloadManifest">Download manifest (.txt)</button><span id="namesMsg" class="hint" aria-live="polite"></span></div>
+</section>
+
+<section class="card"><h2>4 · Delivery checklist</h2>
+<div class="bar" aria-hidden="true"><div id="checkBar"></div></div>
+<p id="checkSummary" class="hint" aria-live="polite"></p>
+<div id="checklist"></div>
+<div class="row"><button id="resetCheck">Reset checklist</button><button id="printBtn">Print delivery sheet</button></div>
+</section>
+
+<section class="card"><h2>5 · Message to send</h2>
+<div class="row" role="group" aria-label="Message tone">
+<button data-tone="friendly" class="tone primary">Friendly</button>
+<button data-tone="professional" class="tone">Professional</button>
+<button data-tone="short" class="tone">Short &amp; sweet</button>
+</div>
+<textarea id="message" rows="11" aria-label="Delivery message"></textarea>
+<div class="row"><button id="copyMsg" class="primary">Copy message</button><button id="downloadMsg">Download message (.txt)</button><span id="msgMsg" class="hint" aria-live="polite"></span></div>
+<p class="hint">Edit freely before copying — your edits stay until you change a shoot detail or tone above.</p>
+</section>
+</main>
+<footer>Built for Philmography · deliveries are saved only in your browser · free portrait shoots in public spaces around Singapore — DM <strong>@philmography.photo</strong></footer>
+<script src="app.js"></script></body></html>
